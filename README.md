@@ -1,5 +1,7 @@
 # くっきり写真 / Photo Sharpener
 
+**Includes offline AI (~19 MB) / オフラインAI内蔵（約19 MB）**
+
 小さい・ぼやけた写真を、2倍・4倍にくっきり拡大。Enlarge small or blurry photos 2x or 4x, sharper.
 
 - Pick a photo, choose 2x or 4x, tap Sharpen. Before/after slider, save as JPG or share.
