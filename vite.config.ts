@@ -30,9 +30,9 @@ export default defineConfig({
       includeAssets: ['icons/icon-32.png', 'icons/icon-180.png'],
       manifest: {
         id: MANIFEST_ID,
-        name: 'Photo Sharpener',
-        short_name: 'Photo Sharpener',
-        description: 'Enlarge small or blurry photos 2x or 4x, sharper.',
+        name: "Photo Sharpener",
+        short_name: "Photo Sharpener",
+        description: "Enlarge small or blurry photos 2x or 4x, sharper. 小さい・ぼやけた写真を2倍・4倍にくっきり拡大。",
         lang: 'en',
         dir: 'ltr',
         start_url: './',
@@ -49,8 +49,9 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,svg,png,webmanifest,woff2}'],
-        maximumFileSizeToCacheInBytes: 8 * 1024 * 1024,
+        globPatterns: ['**/*.{js,mjs,css,html,svg,png,webmanifest,woff2,wasm}'],
+        globIgnores: ['models/**'],
+        maximumFileSizeToCacheInBytes: 40 * 1024 * 1024,
         navigateFallback: 'index.html',
         cleanupOutdatedCaches: true,
         runtimeCaching: [

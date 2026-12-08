@@ -1,10 +1,15 @@
 import './style.css'
+import { modelCard, CARD_CSS } from './modelui'
+import { cleanup } from './modelstore'
 import { dict, type Dict, type Lang } from './i18n'
 import { bigTextButton } from './bigtext'
 
 const TILE = 128, PAD = 10
 let lang: Lang = (localStorage.getItem('kukkiri-lang') as Lang) || 'en'
 let t: Dict = dict[lang]
+document.head.append(Object.assign(document.createElement('style'), { textContent: CARD_CSS }))
+const card = modelCard(() => lang, undefined, () => void cleanup(['kukkiri-model-v1']))
+void cleanup(['kukkiri-model-v1'])
 let scale: 2 | 4 = Number(localStorage.getItem('kukkiri-scale')) === 4 ? 4 : 2
 navigator.storage?.persist?.().catch(() => {})
 
@@ -41,7 +46,8 @@ function render() {
   app.append(file)
   if (!src) {
     const home = $('div', 'home')
-    home.append(button('primary big', '📷 ' + t.pick, () => file.click()), $('p', 'small', t.hint), $('p', 'note', '📶 ' + t.dlNote))
+    home.append(button('primary big', '📷 ' + t.pick, () => file.click()), card.el, $('p', 'small', t.hint))
+    card.refresh()
     app.append(home, $('p', 'foot', t.foot)); return
   }
   const bar = $('div', 'ebar')
@@ -77,7 +83,7 @@ function render() {
     app.append(tools)
   } else app.append($('p', 'small tip', t.hint))
   if (shrunk) app.append($('p', 'small tip', t.big4))
-  app.append($('p', 'foot', t.foot))
+  card.refresh(); app.append(card.el, $('p', 'foot', t.foot))
 }
 
 async function openPhoto(f: File) {
@@ -108,6 +114,7 @@ async function sharpen() {
   if (!src || busy) return
   busy = true; render(); setStatus(t.loading)
   try {
+    if (!(await card.ready())) { setStatus(null); await card.get(); setStatus(t.loading) }
     // 4x keeps the result ≤ 4096 px on the long side; 2x ≤ 3200 px.
     let base = src
     const lim = scale === 4 ? 1024 : 1600

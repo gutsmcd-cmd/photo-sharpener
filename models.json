@@ -1,0 +1,12 @@
+{
+ "partMB": 24,
+ "files": [
+  {
+   "repo": "CoderViking/realesr-general-x4v3-onnx",
+   "rev": "c6a971706797c7502945a2b4c4274fce4900d4ab",
+   "path": "realesr-general-x4v3.onnx",
+   "size": 4866417,
+   "sha256": "1940a93ee08283a0a7286183186357b1688fe9fa8ede74604b424586aaddf112"
+  }
+ ]
+}
