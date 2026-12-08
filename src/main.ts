@@ -3,7 +3,7 @@ import { dict, type Dict, type Lang } from './i18n'
 import { bigTextButton } from './bigtext'
 
 const TILE = 128, PAD = 10
-let lang: Lang = (localStorage.getItem('kukkiri-lang') as Lang) || 'ja'
+let lang: Lang = (localStorage.getItem('kukkiri-lang') as Lang) || 'en'
 let t: Dict = dict[lang]
 let scale: 2 | 4 = Number(localStorage.getItem('kukkiri-scale')) === 4 ? 4 : 2
 navigator.storage?.persist?.().catch(() => {})
