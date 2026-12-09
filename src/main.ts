@@ -147,7 +147,7 @@ async function sharpen() {
 async function save(share: boolean) {
   if (!out) return
   const blob: Blob = await new Promise((r) => out!.toBlob((b) => r(b!), 'image/jpeg', 0.95))
-  const name = `kukkiri-${scale}x-${new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-')}.jpg`
+  const name = `photo-sharpener-${scale}x-${new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-')}.jpg`
   const file = new File([blob], name, { type: 'image/jpeg' })
   if (share && navigator.canShare?.({ files: [file] })) { await navigator.share({ files: [file] }).catch(() => {}); return }
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click()

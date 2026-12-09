@@ -3,7 +3,7 @@ import { resolve } from 'node:path'
 import { defineConfig, type Plugin } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
 
-const MANIFEST_ID = '/kukkiri/'
+const MANIFEST_ID = '/photo-sharpener/'
 
 function assertManifestId(): Plugin {
   return {
